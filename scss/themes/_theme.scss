@@ -2,3 +2,9 @@
     --background: white;
     --text: #222;
 }
+
+[data-theme="dark"] {
+    color-scheme: dark;
+    --background: #222;
+    --text: white;
+}

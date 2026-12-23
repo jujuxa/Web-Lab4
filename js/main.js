@@ -16,6 +16,7 @@ const search = document.querySelector("#search");
 const add = document.querySelector("#add");
 const modal = document.querySelector("#modal");
 const field = document.querySelector("#name");
+const theme = document.querySelector("#theme");
 let editing = null;
 
 function draw() {
@@ -84,3 +85,12 @@ document.querySelector("#form").onsubmit = event => {
 
 search.oninput = draw;
 draw();
+
+function setTheme(value) {
+    document.documentElement.dataset.theme = value;
+    theme.textContent = value === "dark" ? "Светлая тема" : "Тёмная тема";
+    localStorage.setItem("theme", value);
+}
+
+theme.onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+setTheme(localStorage.getItem("theme") || "light");
