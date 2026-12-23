@@ -1,0 +1,21 @@
+@use '../utils' as *;
+
+.field {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin: $gap 0;
+}
+
+.task {
+    @include row;
+    margin: $gap 0;
+
+    &__title {
+        flex: 1;
+        overflow-wrap: anywhere;
+        @media (max-width: $mobile) { flex-basis: 75%; }
+    }
+
+    &__title[data-done="true"] { text-decoration: line-through; }
+}
