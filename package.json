@@ -1,11 +1,17 @@
 {
-  "name": "lab4",
+  "name": "lab6",
   "private": true,
   "scripts": {
-    "sass:dev": "sass --watch scss/main.scss:dist/css/main.css",
-    "build": "sass --no-source-map --style=compressed scss/main.scss:dist/css/main.css"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
   "devDependencies": {
+    "vite": "7.3.1",
+    "@vitejs/plugin-vue": "6.0.2",
     "sass": "1.93.2"
+  },
+  "dependencies": {
+    "vue": "3.5.26"
   }
 }
