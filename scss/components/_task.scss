@@ -19,7 +19,23 @@
     }
   }
 
-  &__title[data-done='true'] {
+  &__title [data-done='true'] {
     text-decoration: line-through;
   }
+}
+
+[data-priority] {
+  color: black;
+}
+[data-priority='0'] {
+  background: #ddd;
+}
+[data-priority='1'] {
+  background: lightblue;
+}
+[data-priority='2'] {
+  background: gold;
+}
+[data-priority='3'] {
+  background: salmon;
 }

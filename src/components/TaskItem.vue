@@ -12,9 +12,23 @@ defineEmits<{ toggle: []; edit: []; remove: [] }>()
       :checked="task.done"
       @change="$emit('toggle')"
     />
-    <label class="task__title" :for="'task-' + task.id" :data-done="task.done">
-      {{ task.title }}
-    </label>
+    <div class="task__title">
+      <label :for="'task-' + task.id" :data-done="task.done">
+        {{ task.title }}
+      </label>
+      <div>
+        <span :data-priority="task.priority"
+          >Приоритет {{ task.priority }}</span
+        >
+      </div>
+      <div v-if="task.startDate">
+        Начало {{ task.startDate.replace('T', ' ') }}
+      </div>
+      <div v-if="task.dueDate">
+        Дедлайн {{ task.dueDate.replace('T', ' ') }}
+      </div>
+      <div v-if="task.tags.length">{{ task.tags.join(', ') }}</div>
+    </div>
     <button
       :aria-label="'Изменить задачу ' + task.title"
       @click="$emit('edit')"
