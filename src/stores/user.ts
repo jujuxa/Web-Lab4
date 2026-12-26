@@ -26,5 +26,15 @@ export const useUserStore = defineStore('users', {
       this.current = ''
     }
   },
-  persist: true
+  persist: {
+    afterHydrate({ store }) {
+      if (!Array.isArray(store.accounts)) store.accounts = []
+      store.accounts = store.accounts.filter(
+        (user: User) =>
+          typeof user?.email === 'string' && typeof user.password === 'string'
+      )
+      if (!store.accounts.some((user: User) => user.email === store.current))
+        store.current = ''
+    }
+  }
 })
