@@ -3,9 +3,18 @@ export interface User {
   password: string
 }
 
-export interface Task {
+export interface TaskInput {
+  title: string
+  startDate?: string
+  dueDate?: string
+  priority?: number
+  tags?: string[]
+}
+
+export interface Task extends TaskInput {
   id: number
   owner: string
-  title: string
+  priority: number
+  tags: string[]
   done: boolean
 }
