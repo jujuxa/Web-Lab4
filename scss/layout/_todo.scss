@@ -1,17 +1,17 @@
 @use '../utils' as *;
 
 .todo {
-    max-width: $width;
-    margin: auto;
-    padding: $gap;
+  max-width: $width;
+  margin: auto;
+  padding: $gap;
 }
 
 .row {
-    @include row;
-    justify-content: space-between;
+  @include row;
+  justify-content: space-between;
 }
 
 .list {
-    list-style: none;
-    padding: 0;
+  list-style: none;
+  padding: 0;
 }
