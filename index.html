@@ -4,41 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Список задач</title>
-    <link rel="stylesheet" href="dist/css/main.css">
-    <script defer src="js/main.js"></script>
 </head>
 <body class="page">
-    <main class="todo">
-        <header class="row">
-            <h1>Список задач</h1>
-            <button id="theme">Тёмная тема</button>
-        </header>
-
-        <label for="search">Поиск по названию</label>
-        <input class="field" id="search" type="search">
-        <button id="add">Добавить задачу</button>
-        <ul class="list" id="list"></ul>
-    </main>
-
-    <template id="item">
-        <li class="task">
-            <input type="checkbox">
-            <label class="task__title"></label>
-            <button data-edit>Изменить</button>
-            <button data-delete>Удалить</button>
-        </li>
-    </template>
-
-    <dialog id="modal" aria-labelledby="heading">
-        <form id="form">
-            <h2 id="heading">Новая задача</h2>
-            <label for="name">Название задачи</label>
-            <input class="field" id="name" required pattern=".*\S.*" autofocus>
-            <div class="row">
-                <button type="submit">Сохранить</button>
-                <button type="button" id="cancel">Отмена</button>
-            </div>
-        </form>
-    </dialog>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
 </body>
 </html>
